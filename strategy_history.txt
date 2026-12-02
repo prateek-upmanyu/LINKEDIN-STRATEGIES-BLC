@@ -29,3 +29,4 @@
 2026-11-25T13:05:36.969392 - Playbook #99 - The 'Competitor Landmine' Strategy
 2026-11-27T13:05:37.673554 - Playbook #104 - The 'Pre-Call Pipeline' Checklist
 2026-11-30T13:05:37.194251 - Playbook #110 - The 'Contract Closing' Calendar Lock
+2026-12-02T13:05:36.605750 - Playbook #115 - The 'Annual Contract' Incentive Model
