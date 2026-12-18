@@ -36,3 +36,4 @@
 2026-12-11T13:05:44.272814 - Playbook #136 - The 'Contract Redline' Live Work Session
 2026-12-14T13:05:40.100939 - Playbook #142 - The 'Loss Aversion' Pricing Anchor
 2026-12-16T13:05:43.502258 - Playbook #147 - The 'Account Mapping' Strategy
+2026-12-18T13:05:46.984741 - Playbook #153 - The 'Post-Sale' Customer Advocacy Loop
