@@ -1,3 +1,4 @@
+from cdn_helper import upload_image_to_cdn as shared_upload_image_to_cdn, buffer_graphql_request, verify_image_url
 import os
 import sys
 import time
@@ -10,6 +11,11 @@ BUFFER_TOKEN = (os.environ.get("BUFFER_TOKEN") or "").strip().strip('"').strip("
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
 
 def upload_image_to_cdn(image_path):
+    if os.environ.get("CDN_GH_TOKEN", "").strip():
+        try:
+            return shared_upload_image_to_cdn(image_path, prefix="strategy")
+        except Exception as e:
+            print(f"Shared CDN note: {e}")
     ua_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
@@ -97,11 +103,11 @@ def post_to_buffer(token, caption, image_url):
 
     # 1. Fetch organization ID
     q_org = {"query": "query { account { organizations { id name } } }"}
-    r_org = requests.post(url, headers=headers, json=q_org, timeout=(4.0, 10.0))
-    if r_org.status_code != 200 or "data" not in r_org.json():
+    r_org_json = buffer_graphql_request(token, q_org['query'], timeout=45.0, retries=2)
+    if r_org.status_code != 200 or "data" not in r_org_json:
         raise RuntimeError(f"Buffer organization query failed: {r_org.text}")
     
-    orgs = r_org.json()["data"]["account"]["organizations"]
+    orgs = r_org_json["data"]["account"]["organizations"]
     if not orgs:
         raise RuntimeError("No organizations found in Buffer account.")
     org_id = orgs[0]["id"]
@@ -111,11 +117,11 @@ def post_to_buffer(token, caption, image_url):
         "query": "query GetChannels($input: ChannelsInput!) { channels(input: $input) { id name service type } }",
         "variables": {"input": {"organizationId": org_id}}
     }
-    r_chan = requests.post(url, headers=headers, json=q_chan, timeout=(4.0, 10.0))
-    if r_chan.status_code != 200 or "data" not in r_chan.json():
+    r_chan_json = buffer_graphql_request(token, q_chan['query'], variables=q_chan['variables'], timeout=45.0, retries=2)
+    if r_chan.status_code != 200 or "data" not in r_chan_json:
         raise RuntimeError(f"Buffer channels query failed: {r_chan.text}")
     
-    channels = r_chan.json()["data"]["channels"]
+    channels = r_chan_json["data"]["channels"]
     target_channel = None
     for c in channels:
         if c.get("service") == "linkedin":
