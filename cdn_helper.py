@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 logger = logging.getLogger("blc_cdn_helper")
 
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
-CDN_REPO = "Rushikeshkhadke/blc-media-cdn"
+CDN_REPO = "prateek-upmanyu/blc-media-cdn"
 
 
 def verify_image_url(url, timeout=10.0):
