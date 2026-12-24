@@ -104,8 +104,8 @@ def post_to_buffer(token, caption, image_url):
     # 1. Fetch organization ID
     q_org = {"query": "query { account { organizations { id name } } }"}
     r_org_json = buffer_graphql_request(token, q_org['query'], timeout=45.0, retries=2)
-    if r_org.status_code != 200 or "data" not in r_org_json:
-        raise RuntimeError(f"Buffer organization query failed: {r_org.text}")
+    if "data" not in r_org_json or not r_org_json.get("data"):
+        raise RuntimeError(f"Buffer organization query failed: {r_org_json}")
     
     orgs = r_org_json["data"]["account"]["organizations"]
     if not orgs:
@@ -118,8 +118,8 @@ def post_to_buffer(token, caption, image_url):
         "variables": {"input": {"organizationId": org_id}}
     }
     r_chan_json = buffer_graphql_request(token, q_chan['query'], variables=q_chan['variables'], timeout=45.0, retries=2)
-    if r_chan.status_code != 200 or "data" not in r_chan_json:
-        raise RuntimeError(f"Buffer channels query failed: {r_chan.text}")
+    if "data" not in r_chan_json or not r_chan_json.get("data"):
+        raise RuntimeError(f"Buffer channels query failed: {r_chan_json}")
     
     channels = r_chan_json["data"]["channels"]
     target_channel = None
