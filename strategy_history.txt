@@ -40,3 +40,4 @@
 2026-12-21T13:05:44.288690 - Playbook #7 - Structuring High-Impact Voicemails
 2026-12-23T13:06:06.536602 - Playbook #15 - LinkedIn Warm-Up Before Cold Calls
 2026-12-25T13:05:46.964373 - Playbook #23 - Handling the 'Not Interested' Objection
+2026-12-28T16:16:40.472177 - Playbook #33 - The Power of Executive Briefings
