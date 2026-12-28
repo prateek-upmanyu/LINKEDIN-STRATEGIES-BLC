@@ -174,12 +174,8 @@ def post_to_buffer(token, caption, image_url):
       }
     }
 
-    res = requests.post(url, headers=headers, json={"query": mutation, "variables": variables}, timeout=(5.0, 15.0))
-    if res.status_code != 200:
-        raise RuntimeError(f"Buffer API request failed: {res.status_code} - {res.text}")
-    
-    res_data = res.json()
-    create_res = res_data.get("data", {}).get("createPost", {})
+    res_data = buffer_graphql_request(token, mutation, variables=variables, timeout=45.0, retries=2)
+    create_res = (res_data.get("data") or {}).get("createPost") or {}
     if "post" in create_res:
         post_id = create_res["post"]["id"]
         status = create_res["post"]["status"]
