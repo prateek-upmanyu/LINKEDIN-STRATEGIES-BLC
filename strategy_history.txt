@@ -42,3 +42,4 @@
 2026-12-25T13:05:46.964373 - Playbook #23 - Handling the 'Not Interested' Objection
 2026-12-28T16:16:40.472177 - Playbook #33 - The Power of Executive Briefings
 2026-12-30T13:05:45.776049 - Playbook #43 - The Perfect Cold Email Structure
+2027-01-01T13:06:01.071329 - Playbook #1 - The First 7 Seconds of Cold Calling
